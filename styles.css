@@ -134,12 +134,21 @@ section { padding: 104px 0; }
 
 .catalog { background: #11100e; }
 .catalog .section-heading h2 { max-width: 720px; }
+.catalog-track {
+  display: grid; grid-auto-flow: column; grid-auto-columns: minmax(185px, 1fr);
+  gap: 19px; overflow-x: auto; padding: 8px 3px 27px; margin: 0; list-style: none;
+  scroll-snap-type: x mandatory; scroll-padding-inline: 3px; scrollbar-color: var(--gold-dark) #222;
+}
+.catalog-track:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.catalog-track li { min-width: 0; scroll-snap-align: start; }
+.catalog-track .book { display: block; scroll-snap-align: none; }
+.catalog-track .book img { object-fit: contain; aspect-ratio: 5 / 7; }
+@media (max-width: 700px) { .catalog-track { grid-auto-columns: 57vw; } }
+@media (max-width: 390px) { .catalog-track { grid-auto-columns: 62vw; } }
 .book { min-width: 0; scroll-snap-align: start; }
 .book img { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; border: 1px solid var(--line); background: #1b1813; box-shadow: 0 18px 36px rgba(0, 0, 0, .4); transition: transform .25s, border-color .25s; }
 .book:hover img, .book:focus-visible img { transform: translateY(-6px); border-color: var(--gold); }
 .book span { display: block; margin-top: 14px; color: #e5ded3; font: 600 1.1rem/1.15 var(--serif); }
-.catalog-link { display: inline-flex; align-items: center; gap: 9px; margin-top: 27px; padding-bottom: 5px; border-bottom: 1px solid var(--gold); color: var(--gold-light); font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
-.catalog-link span { font-size: 1.25rem; }
 
 .final-cta { background: linear-gradient(135deg, #b9842e, #f0d281); color: #17120a; }
 .final-cta .kicker { color: #3b2a12; }
@@ -304,7 +313,6 @@ tbody td.no { color: #68645d; font-weight: 500; }
   .seal-visual p { max-width: calc(100vw - 56px); margin-top: -18px; font-size: .65rem; }
   .criteria { grid-template-columns: 1fr; }
   .book span { font-size: 1.12rem; }
-  .catalog-link { font-size: .88rem; }
   .final-grid { gap: 38px; }
   .pricing-intro { gap: 31px; margin-bottom: 40px; }
   .installment { grid-template-columns: 36px 1fr; padding: 20px; }
@@ -384,18 +392,6 @@ tbody td.no { color: #68645d; font-weight: 500; }
 }
 .process-layout .process-grid li > span { align-self: center; }
 .process-layout .process-grid .icon { width: 43px; height: 43px; }
-.catalog-count { margin: 0 0 20px; color: var(--gold-light); font-size: .88rem; }
-.catalog-grid {
-  display: grid; grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 26px clamp(12px, 2vw, 25px); list-style: none; margin: 0; padding: 0;
-}
-.catalog-grid .book { display: block; height: 100%; }
-.catalog-grid .book img { object-fit: contain; aspect-ratio: 5 / 7; box-shadow: 0 12px 28px #0006; }
-.catalog-grid .book span { overflow-wrap: anywhere; }
-.catalog-more { margin-top: 34px; border-block: 1px solid var(--line); }
-.catalog-more summary { cursor: pointer; padding: 16px 4px; color: var(--gold-light); font-weight: 700; }
-.catalog-more summary:hover { color: var(--text); }
-.catalog-more[open] .catalog-grid { padding: 12px 0 30px; }
 .final-cta { isolation: isolate; position: relative; overflow: hidden; }
 .final-art {
   position: absolute; z-index: -1; inset: 0 0 0 51%; overflow: hidden;
@@ -409,7 +405,6 @@ tbody td.no { color: #68645d; font-weight: 500; }
 .final-cta .button-light-outline { background: #f0d281; }
 .final-cta .button-light-outline:hover { background: #ffe4a0; }
 @media (max-width: 1000px) {
-  .catalog-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .final-art { inset-inline-start: 35%; opacity: .23; }
 }
 @media (max-width: 760px) {
@@ -419,7 +414,7 @@ tbody td.no { color: #68645d; font-weight: 500; }
   .reflection::before { background: linear-gradient(90deg, #090807ee, #09080799); }
 }
 @media (max-width: 490px) {
-  .catalog-grid, .process-layout .process-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .process-layout .process-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .process-layout .process-grid li { min-height: unset; padding: 14px 10px; }
   .process-layout .process-grid h3 { font-size: 1.42rem; overflow-wrap: anywhere; }
   .process-layout .process-grid p { font-size: .88rem; }
