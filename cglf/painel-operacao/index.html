@@ -17,15 +17,15 @@
 <p class="eyebrow">Operação de lançamento</p>
 <h1>Painel do C.G.L.F.</h1>
 <p class="lead">Da entrada no WhatsApp ao parecer do primeiro capítulo. Acompanhe o piloto passo a passo sem alterar a operação que já está no ar.</p>
-<section class="hero" aria-labelledby="nextTitle"><p class="eyebrow">Próximo passo</p><h2 id="nextTitle">Preparar o grupo silencioso da primeira turma</h2><p id="nextDetail">O convite da primeira turma já foi recebido em privado. Falta confirmar no WhatsApp que só os admins publicam e que a aprovação de novos membros está ativada.</p></section>
+<section class="hero" aria-labelledby="nextTitle"><p class="eyebrow">Próximo passo</p><h2 id="nextTitle">Confirmar calendário e responsáveis</h2><p id="nextDetail">Confirmar abertura, corte, prazo de entrega e quem confere as entradas no grupo.</p></section>
 <section class="status" aria-label="Resumo da operação">
-<div class="tile"><small>Progresso do checklist</small><strong id="count" aria-live="polite">4 de 19 etapas</strong><progress id="meter" max="19" value="4" aria-label="Etapas concluídas"></progress></div>
+<div class="tile"><small>Progresso do checklist</small><strong id="count" aria-live="polite">5 de 19 etapas</strong><progress id="meter" max="19" value="5" aria-label="Etapas concluídas"></progress></div>
 <div class="tile"><small>Aula piloto planejada</small><strong>Segunda, 07/12</strong><small>Captação até domingo</small></div>
 <div class="tile"><small>Prazo planejado do capítulo</small><strong>Domingo, 13/12</strong><small>23h59 de Brasília</small></div>
 </section>
 <div class="toolbar"><h2 id="lista" tabindex="-1">Checklist da operação</h2><div class="filters" role="group" aria-label="Filtrar checklist"><button type="button" data-filter="all" aria-pressed="true">Tudo</button><button type="button" data-filter="open" aria-pressed="false">A fazer</button><button type="button" data-filter="done" aria-pressed="false">Concluído</button></div></div>
 <div id="steps"></div>
-<noscript><p>Ative o JavaScript para usar o checklist. A primeira etapa é criar o grupo silencioso da turma de 7/12 e compartilhar o convite em privado.</p></noscript>
+<noscript><p>Ative o JavaScript para usar o checklist. O grupo da primeira turma está pronto. O próximo passo é confirmar o calendário e quem confere as entradas.</p></noscript>
 <section class="utility" aria-label="Salvar e transferir o progresso"><p id="storageMsg">Suas marcações ficam neste navegador. Para transferir a outro aparelho, exporte o progresso e importe lá.</p><div><button type="button" id="exportBtn">Exportar progresso</button><button type="button" id="importBtn">Importar progresso</button><input hidden type="file" id="importFile" accept="application/json,.json"></div><p id="feedback" role="status"></p></section>
 </main>
 <footer><div class="wrap">Planejamento sujeito à validação antes da abertura. Nenhum dado de aluno ou convite privado fica neste painel.</div></footer>
@@ -38,11 +38,11 @@ const phases=[
 ['roteiro','Montar roteiro e storyboard','Uma aula longa, com exemplos de fantasia, ficção científica e horror. Ainda não é vídeo final.',true],
 ['virada','Simular a troca de turma','O teste local separou as duas turmas e preservou os prazos dos inscritos antigos.',true]]],
 ['02 · Grupo e cadastro',[
-['grupo','Preparar o grupo silencioso da primeira turma','O convite da primeira turma já foi recebido em privado. Falta confirmar no WhatsApp que só os admins publicam e que a aprovação de novos membros está ativada.'],
+['grupo','Preparar o grupo silencioso da primeira turma','Convite recebido em privado. Só os admins publicam e a aprovação de novos membros está ativada.',true],
 ['datas','Confirmar calendário e responsáveis','Confirmar abertura, corte, prazo de entrega e quem confere as entradas no grupo.'],
 ['cadastro','Montar formulário e rota separados','Manter o anúncio sem datas. A página indica a turma certa e informa que o número pode ficar visível no grupo.'],
 ['entrega','Preparar a entrega privada do capítulo','Conferir acesso aos arquivos, prazo único da turma e confirmação de recebimento. Não receber manuscritos no WhatsApp.'],
-['teste','Testar o caminho completo sem disparos','Usar um cadastro de teste: anúncio, formulário, grupo correto, entrada registrada e confirmação da entrega. Validar que o fluxo antigo continua funcionando.']]],
+['teste','Testar o caminho completo sem disparos','Simular cadastro na virada de domingo para segunda, reabertura da confirmação e preservação do fluxo antigo. Testar em celular sem login no Google a entrega de PDF, alternativa privada para Docs restrito e recibo com turma e horário.']]],
 ['03 · Produção da aula',[
 ['voz','Testar a voz de mentor','Ouvir uma amostra em português antes de gerar a locução completa no ElevenLabs.'],
 ['video','Montar e revisar a aula longa','Montar slides variados, exemplos, música discreta e legendas; revisar os tempos e o exercício de primeiro capítulo.'],
@@ -56,11 +56,11 @@ const phases=[
 ['parecer','Entregar pareceres LAION V3.5','Receber capítulos até o prazo, registrar devolutivas e conferir C08 e demais critérios.'],
 ['oferta','Abrir a oferta de Inteligência Editorial','Após o parecer, preservar o prazo combinado para decidir. Não excluir quem só tem o primeiro capítulo.'],
 ['fecho','Encerrar, medir e convidar para a Jornada','Comparar cadastros, vagas, capítulos, pareceres e compras. Depois da oferta, convite opcional ao Metamorfose apenas no canal autorizado.']]]];
-const entries=phases.flatMap(p=>p[1]), ids=new Set(entries.map(t=>t[0])), key='fantasticos.cglf.piloto.v1';
+const entries=phases.flatMap(p=>p[1]), ids=new Set(entries.map(t=>t[0])), key='fantasticos.cglf.piloto.v2', oldKey='fantasticos.cglf.piloto.v1';
 const defaults=Object.fromEntries(entries.map(([id,, ,done])=>[id,!!done]));
 function normalize(values){return Object.fromEntries(entries.map(([id])=>[id,typeof values?.[id]==='boolean'?values[id]:defaults[id]]));}
 let state=defaults, current='all', persistent=true;
-try{state=normalize(JSON.parse(localStorage.getItem(key)||'null'));}catch{persistent=false;}
+try{const currentSaved=localStorage.getItem(key), legacySaved=localStorage.getItem(oldKey);state=normalize(currentSaved?JSON.parse(currentSaved):legacySaved?{...JSON.parse(legacySaved),grupo:true}:null);}catch{persistent=false;}
 const $=id=>document.getElementById(id);
 function save(){try{localStorage.setItem(key,JSON.stringify(state));}catch{persistent=false;}if(!persistent)$('storageMsg').textContent='O navegador bloqueou o armazenamento. Exporte o progresso antes de fechar para não perder suas marcações.';}
 function render(focusId){
@@ -88,12 +88,12 @@ if(focusId){const el=$('task-'+focusId)||document.querySelector('[data-filter][a
 }
 document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>{current=b.dataset.filter;document.querySelectorAll('[data-filter]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));render();}));
 $('exportBtn').addEventListener('click',()=>{
- const a=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify({schema:1,checks:state},null,2)],{type:'application/json'}));a.href=url;a.download='cglf-progresso.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);$('feedback').textContent='Progresso exportado.';
+ const a=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify({schema:2,checks:state},null,2)],{type:'application/json'}));a.href=url;a.download='cglf-progresso.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);$('feedback').textContent='Progresso exportado.';
 });
 $('importBtn').addEventListener('click',()=>$('importFile').click());
 $('importFile').addEventListener('change',async e=>{
  const file=e.target.files[0];if(!file)return;
- try{if(file.size>32000)throw Error();const data=JSON.parse(await file.text());if(data?.schema!==1||!data.checks||typeof data.checks!=='object'||Array.isArray(data.checks)||Object.entries(data.checks).some(([id,v])=>!ids.has(id)||typeof v!=='boolean'))throw Error();state=normalize(data.checks);save();render();$('feedback').textContent='Progresso importado.';}
+ try{if(file.size>32000)throw Error();const data=JSON.parse(await file.text());if(![1,2].includes(data?.schema)||!data.checks||typeof data.checks!=='object'||Array.isArray(data.checks)||Object.entries(data.checks).some(([id,v])=>!ids.has(id)||typeof v!=='boolean'))throw Error();state=normalize(data.schema===1?{...data.checks,grupo:true}:data.checks);save();render();$('feedback').textContent='Progresso importado.';}
  catch{$('feedback').textContent='Arquivo inválido. Use um JSON exportado deste painel.';}finally{e.target.value='';}
 });
 window.addEventListener('storage',e=>{if(e.key===key){try{state=normalize(JSON.parse(e.newValue||'null'));render();}catch{}}});
