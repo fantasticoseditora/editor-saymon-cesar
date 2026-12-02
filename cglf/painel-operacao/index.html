@@ -17,7 +17,7 @@
 <p class="eyebrow">Operação de lançamento</p>
 <h1>Painel do C.G.L.F.</h1>
 <p class="lead">Da entrada no WhatsApp ao parecer do primeiro capítulo. Acompanhe o piloto passo a passo sem alterar a operação que já está no ar.</p>
-<section class="hero" aria-labelledby="nextTitle"><p class="eyebrow">Próximo passo</p><h2 id="nextTitle">Montar formulário e rota separados</h2><p id="nextDetail">Preparar o formulário do Facebook e Instagram e testar o botão do WhatsApp da T1 sem alterar o anúncio ativo.</p></section>
+<section class="hero" aria-labelledby="nextTitle"><p class="eyebrow">Próximo passo</p><h2 id="nextTitle">Testar o caminho completo sem disparos</h2><p id="nextDetail">Cadastro de teste recebido e botão do WhatsApp validado no computador. Falta validar a passagem pelo Android, a virada de turma e a entrega privada do capítulo.</p></section>
 <section class="status" aria-label="Resumo da operação">
 <div class="tile"><small>Progresso do checklist</small><strong id="count" aria-live="polite">6 de 19 etapas</strong><progress id="meter" max="19" value="6" aria-label="Etapas concluídas"></progress></div>
 <div class="tile"><small>Aula confirmada</small><strong>Segunda, 07/12</strong><small>Captação até domingo</small></div>
@@ -25,7 +25,7 @@
 </section>
 <div class="toolbar"><h2 id="lista" tabindex="-1">Checklist da operação</h2><div class="filters" role="group" aria-label="Filtrar checklist"><button type="button" data-filter="all" aria-pressed="true">Tudo</button><button type="button" data-filter="open" aria-pressed="false">A fazer</button><button type="button" data-filter="done" aria-pressed="false">Concluído</button></div></div>
 <div id="steps"></div>
-<noscript><p>Ative o JavaScript para usar o checklist. A aula é em 7/12 e a entrega vai até 13/12 às 23h59. O próximo passo é preparar e testar o formulário da primeira turma.</p></noscript>
+<noscript><p>Ative o JavaScript para usar o checklist. A aula é em 7/12 e a entrega vai até 13/12 às 23h59. O formulário está conectado ao CRM. Ainda faltam os testes restantes do fluxo.</p></noscript>
 <section class="utility" aria-label="Salvar e transferir o progresso"><p id="storageMsg">Suas marcações ficam neste navegador. Para transferir a outro aparelho, exporte o progresso e importe lá.</p><div><button type="button" id="exportBtn">Exportar progresso</button><button type="button" id="importBtn">Importar progresso</button><input hidden type="file" id="importFile" accept="application/json,.json"></div><p id="feedback" role="status"></p></section>
 </main>
 <footer><div class="wrap">Planejamento sujeito à validação antes da abertura. Nenhum dado de aluno ou convite privado fica neste painel.</div></footer>
@@ -40,9 +40,9 @@ const phases=[
 ['02 · Grupo e cadastro',[
 ['grupo','Confirmar permissões do grupo da primeira turma','Permissões verificadas: somente admins enviam mensagens e a aprovação dos admins está desativada.',true],
 ['datas','Confirmar calendário da primeira turma','Aula na segunda, 7/12. Entrega até domingo, 13/12, às 23h59 de Brasília.',true],
-['cadastro','Montar formulário e rota separados','Manter o anúncio sem datas. A confirmação do formulário no Facebook e no Instagram deve oferecer o botão do WhatsApp da turma certa e avisar que o número pode ficar visível no grupo.'],
+['cadastro','Montar formulário e rota separados','Formulário da T1 criado. Cadastro fictício recebido na planilha de teste; o fluxo novo está na aba própria do CRM principal, sem importar dados antigos. As rotas anteriores seguem ativas.',true],
 ['entrega','Preparar a entrega privada do capítulo','Conferir acesso aos arquivos, prazo único da turma e confirmação de recebimento. Não receber manuscritos no WhatsApp.'],
-['teste','Testar o caminho completo sem disparos','Conferir no celular o botão após o cadastro e a entrada sem aprovação. Testar a virada de turma, a reabertura da confirmação antiga e a preservação do fluxo anterior. Testar em celular sem login no Google a entrega de PDF, alternativa privada para Docs restrito e recibo com turma e horário.']]],
+['teste','Testar o caminho completo sem disparos','No computador, o botão após o cadastro abriu o convite correto. A prévia nativa da Meta só abriu para iOS; a passagem do Facebook e do Instagram para o WhatsApp no Android não foi validada. Testar a virada de turma, a reabertura da confirmação antiga e a preservação do fluxo anterior. Testar em celular sem login no Google a entrega de PDF, alternativa privada para Docs restrito e recibo com turma e horário.']]],
 ['03 · Produção da aula',[
 ['voz','Testar a voz de mentor','Ouvir uma amostra em português antes de gerar a locução completa no ElevenLabs.'],
 ['video','Montar e revisar a aula longa','Montar slides variados, exemplos, música discreta e legendas; revisar os tempos e o exercício de primeiro capítulo.'],
@@ -56,11 +56,11 @@ const phases=[
 ['parecer','Entregar pareceres LAION V3.5','Receber capítulos até o prazo, registrar devolutivas e conferir C08 e demais critérios.'],
 ['oferta','Abrir a oferta de Inteligência Editorial','Após o parecer, preservar o prazo combinado para decidir. Não excluir quem só tem o primeiro capítulo.'],
 ['fecho','Encerrar, medir e convidar para a Jornada','Comparar cadastros, vagas, capítulos, pareceres e compras. Depois da oferta, convite opcional ao Metamorfose apenas no canal autorizado.']]]];
-const entries=phases.flatMap(p=>p[1]), ids=new Set(entries.map(t=>t[0])), key='fantasticos.cglf.piloto.v4', oldKey='fantasticos.cglf.piloto.v3', previousKey='fantasticos.cglf.piloto.v2', originalKey='fantasticos.cglf.piloto.v1';
+const entries=phases.flatMap(p=>p[1]), ids=new Set(entries.map(t=>t[0])), key='fantasticos.cglf.piloto.v5', v4Key='fantasticos.cglf.piloto.v4', oldKey='fantasticos.cglf.piloto.v3', previousKey='fantasticos.cglf.piloto.v2', originalKey='fantasticos.cglf.piloto.v1';
 const defaults=Object.fromEntries(entries.map(([id,, ,done])=>[id,!!done]));
 function normalize(values){return Object.fromEntries(entries.map(([id])=>[id,typeof values?.[id]==='boolean'?values[id]:defaults[id]]));}
 let state=defaults, current='all', persistent=true;
-try{const currentSaved=localStorage.getItem(key), legacySaved=localStorage.getItem(oldKey)||localStorage.getItem(previousKey)||localStorage.getItem(originalKey);state=normalize(currentSaved?JSON.parse(currentSaved):legacySaved?{...JSON.parse(legacySaved),grupo:true,datas:true}:null);}catch{persistent=false;}
+try{const currentSaved=localStorage.getItem(key), v4Saved=localStorage.getItem(v4Key), legacySaved=localStorage.getItem(oldKey)||localStorage.getItem(previousKey)||localStorage.getItem(originalKey);state=normalize(currentSaved?JSON.parse(currentSaved):v4Saved?{...JSON.parse(v4Saved),cadastro:true}:legacySaved?{...JSON.parse(legacySaved),grupo:true,datas:true,cadastro:true}:null);}catch{persistent=false;}
 const $=id=>document.getElementById(id);
 function save(){try{localStorage.setItem(key,JSON.stringify(state));}catch{persistent=false;}if(!persistent)$('storageMsg').textContent='O navegador bloqueou o armazenamento. Exporte o progresso antes de fechar para não perder suas marcações.';}
 function render(focusId){
