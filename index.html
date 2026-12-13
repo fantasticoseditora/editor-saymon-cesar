@@ -5,7 +5,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#090909">
-  <meta name="description" content="Publique seu livro de fantasia, ficção científica ou terror com a Editora Fantásticos. Compare quatro planos com revisão, capa e diagramação, a partir de R$ 750.">
+  <meta name="description" content="Publique seu livro de fantasia, ficção científica ou terror com a Editora Fantásticos. Compare cinco planos com revisão, capa e diagramação, a partir de R$ 750.">
   <meta name="robots" content="index,follow">
   <link rel="canonical" href="https://fantasticoseditora.github.io/editor-saymon-cesar/">
   <title>Publique seu livro de fantasia, ficção científica ou terror | Editora Fantásticos</title>
@@ -14,7 +14,39 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="icon" href="assets/logo-leao-fantasticos.webp">
   <link rel="stylesheet" href="styles.css?v=20261130-carrossel">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Editora Fantásticos","url":"https://fantasticoseditora.github.io/editor-saymon-cesar/","email":"mailto:fantasticoseditora@gmail.com","telephone":"+55 47 99781-6530","areaServed":"BR","description":"Serviços profissionais de publicação, desenvolvimento editorial e orientação de carreira para autores."}</script>
+  <style>
+    @media (min-width: 1001px) {
+      .choice-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+      .choice-card { padding: clamp(16px, 1.6vw, 26px); }
+      .choice-card p { font-size: clamp(1.35rem, 1.9vw, 1.7rem); }
+    }
+    @media (min-width: 701px) and (max-width: 1000px) {
+      .choice-grid .choice-card:last-child { grid-column: 1/-1; min-height: 240px; }
+      .plan-header { grid-template-columns: minmax(0,1fr) auto; gap: 16px; padding: 42px 24px 26px; }
+      .plan-header h2 { font-size: 4.8vw; }
+      .plan-price strong { font-size: 4.4vw; }
+    }
+    .plan-price { min-width: 0; }
+    .plan-price strong { white-space: nowrap; }
+    .plan-footer .button { white-space: normal; overflow-wrap: anywhere; text-align: center; }
+    #comparacao table { min-width: 968px; }
+    #comparacao tbody th { width: 28%; }
+    #comparacao thead th { padding-inline: 9px; letter-spacing: .01em; }
+    #comparacao thead span { display: block; margin-top: .45rem; white-space: nowrap; color: #fff; }
+    #comparacao th:first-child { position: sticky; left: 0; z-index: 1; background: #191610; }
+    #comparacao thead th:first-child { z-index: 2; }
+    @media (max-width: 1080px) {
+      #comparacao .swipe-hint { display: flex; gap: 10px; margin-bottom: 14px; color: var(--gold-light); }
+      #comparacao table { min-width: 825px; table-layout: fixed; }
+      #comparacao th:first-child { width: 155px; min-width: 0; padding: 12px 8px; font-size: .82rem; }
+    }
+    @media (max-width: 700px) {
+      .plan-header h2 { font-size: clamp(1.9rem, 9.4vw, 3.25rem); line-height: 1; }
+      .plan-price strong { font-size: clamp(1.9rem, 9.5vw, 3.1rem); }
+      .plan-footer .button { padding-inline: 12px; }
+    }
+  </style>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Editora Fantásticos","url":"https://fantasticoseditora.github.io/editor-saymon-cesar/","email":"mailto:fantasticoseditora@gmail.com","telephone":"+55 47 99781-6530","areaServed":"BR","description":"Cinco planos de publicação física e digital, com opções de análise editorial, encontros com o editor, tradução para o inglês e divulgação internacional."}</script>
 </head>
 <body>
   <svg class="svg-sprite" aria-hidden="true">
@@ -70,17 +102,18 @@
 
     <section class="reflection">
       <div class="reflection-image" aria-hidden="true"></div>
-      <div class="container reflection-grid reveal"><div class="reflection-number" aria-hidden="true">“</div><div><p class="kicker">A decisão que vem antes da publicação</p><h2>Terminar um livro não significa necessariamente que ele esteja pronto para o leitor</h2><p>Talvez você já tenha escrito “Fim”. Talvez seu livro já esteja até publicado. Mas existe uma pergunta mais importante:</p><p class="question">Quanto você quer desenvolver sua obra antes de colocá-la — ou recolocá-la — nas mãos do público?</p><p>A resposta determina qual dos quatro caminhos faz mais sentido para você.</p></div></div>
+      <div class="container reflection-grid reveal"><div class="reflection-number" aria-hidden="true">“</div><div><p class="kicker">A decisão que vem antes da publicação</p><h2>Terminar um livro não significa necessariamente que ele esteja pronto para o leitor</h2><p>Talvez você já tenha escrito “Fim”. Talvez seu livro já esteja até publicado. Mas existe uma pergunta mais importante:</p><p class="question">Quanto você quer desenvolver sua obra antes de colocá-la — ou recolocá-la — nas mãos do público?</p><p>A resposta determina qual dos cinco caminhos faz mais sentido para você.</p></div></div>
     </section>
 
     <section class="quick-choice" id="caminhos">
       <div class="container">
-        <div class="section-heading reveal"><div><p class="kicker">O que você quer da Fantásticos?</p><h2>Quatro caminhos para uma publicação profissional</h2></div><p>O que muda é a profundidade do desenvolvimento editorial e o tipo de acompanhamento que você deseja para a obra.</p></div>
+        <div class="section-heading reveal"><div><p class="kicker">O que você quer da Fantásticos?</p><h2>Cinco caminhos para uma publicação profissional</h2></div><p>Cada plano inclui os serviços do anterior. Comece pela publicação e escolha se quer acrescentar análise, encontros com Saymon, tradução ou divulgação.</p></div>
         <div class="choice-grid reveal">
-          <a href="#plano-publicacao" class="choice-card"><span class="choice-index">01</span><svg class="icon"><use href="#i-book"/></svg><p>Quero publicar</p><small>Quero uma avaliação geral e uma publicação profissional.</small></a>
-          <a href="#plano-inteligencia" class="choice-card"><span class="choice-index">02</span><svg class="icon"><use href="#i-search"/></svg><p>Quero entender meu livro profundamente</p><small>Quero descobrir exatamente onde minha obra funciona e onde precisa melhorar.</small></a>
-          <a href="#plano-experiencia" class="choice-card"><span class="choice-index">03</span><svg class="icon"><use href="#i-pen"/></svg><p>Quero trabalhar meu livro com um editor</p><small>Quero análise profunda e acompanhamento editorial humano.</small></a>
-          <a href="#plano-carreira" class="choice-card"><span class="choice-index">04</span><svg class="icon"><use href="#i-compass"/></svg><p>Quero construir carreira</p><small>Quero trabalhar o livro, minha presença, minha audiência e meu posicionamento.</small></a>
+          <a href="#plano-publicacao" class="choice-card"><span class="choice-index">01</span><svg class="icon"><use href="#i-book"/></svg><p>Quero publicar</p><small>Tenho o original pronto e quero lançar o livro em papel e em formato digital.</small></a>
+          <a href="#plano-inteligencia" class="choice-card"><span class="choice-index">02</span><svg class="icon"><use href="#i-search"/></svg><p>Quero entender meu livro</p><small>Quero saber onde o leitor pode perder o interesse e o que posso rever em cada capítulo.</small></a>
+          <a href="#plano-experiencia" class="choice-card"><span class="choice-index">03</span><svg class="icon"><use href="#i-pen"/></svg><p>Quero trabalhar com um editor</p><small>Quero ler cenas em voz alta e conversar sobre elas com Saymon, toda semana.</small></a>
+          <a href="#plano-autor-internacional" class="choice-card"><span class="choice-index">04</span><svg class="icon"><use href="#i-compass"/></svg><p>Quero publicar em inglês</p><small>Quero que leitores de língua inglesa possam ler meu livro em papel e em formato digital.</small></a>
+          <a href="#plano-carreira" class="choice-card"><span class="choice-index">05</span><svg class="icon"><use href="#i-community"/></svg><p>Quero divulgar meu trabalho</p><small>Quero contar com a editora para gerir minhas redes e divulgar minha obra no Brasil e no exterior.</small></a>
         </div>
       </div>
     </section>
@@ -149,47 +182,154 @@
 
     <section class="final-cta">
       <div class="final-art" aria-hidden="true"><img src="https://storage.googleapis.com/images.uiclap.com/capa/ua132422.jpg" alt="" width="380" height="540" loading="lazy" decoding="async"><img src="https://storage.googleapis.com/images.uiclap.com/capa/ua151498.jpg" alt="" width="380" height="540" loading="lazy" decoding="async"><img src="https://storage.googleapis.com/images.uiclap.com/capa/ua132429.jpg" alt="" width="380" height="540" loading="lazy" decoding="async"></div>
-      <div class="container final-grid reveal"><div><p class="kicker">Agora é hora de escolher</p><h2>Seu livro já existe<br>Agora escolha até onde você quer levá-lo</h2><p>Você pode publicar, entender profundamente o que escreveu, desenvolver a obra ao lado de um editor ou começar a construir uma carreira ao redor dela.</p><p class="final-prompt">Veja qual opção atende ao que você procura.</p></div><div class="final-actions"><a class="button button-dark" href="#planos">Ver os planos</a><a class="button button-light-outline" href="https://wa.me/5547997816530?text=Ol%C3%A1%2C%20Fant%C3%A1sticos.%20Quero%20conversar%20sobre%20a%20publica%C3%A7%C3%A3o%20do%20meu%20livro." target="_blank" rel="noopener">Falar com a Fantásticos</a></div></div>
+      <div class="container final-grid reveal"><div><p class="kicker">Agora é hora de escolher</p><h2>Seu livro já existe<br>Agora escolha até onde você quer levá-lo</h2><p>Você pode publicar em português, trabalhar o texto com um editor, lançar a edição em inglês ou contar com a Fantásticos na divulgação da sua obra.</p><p class="final-prompt">Veja qual opção atende ao que você procura.</p></div><div class="final-actions"><a class="button button-dark" href="#planos">Ver os planos</a><a class="button button-light-outline" href="https://wa.me/5547997816530?text=Ol%C3%A1%2C%20Fant%C3%A1sticos.%20Quero%20conversar%20sobre%20a%20publica%C3%A7%C3%A3o%20do%20meu%20livro." target="_blank" rel="noopener">Falar com a Fantásticos</a></div></div>
     </section>
 
     <section class="pricing" id="planos">
       <div class="container">
-        <div class="pricing-intro reveal"><div><p class="kicker">Planos e investimento</p><h2>Escolha o nível de desenvolvimento da sua obra</h2></div><div class="installment"><svg class="icon"><use href="#i-adjust"/></svg><div><strong>Possibilidade de parcelamento em até 18 vezes pelo Mercado Pago</strong><small>Juros, disponibilidade e condições são apresentados no checkout.</small></div></div></div>
+        <div class="pricing-intro reveal"><div><p class="kicker">Planos e investimento</p><h2>Escolha o nível de desenvolvimento da sua obra</h2></div><div class="installment"><svg class="icon"><use href="#i-adjust"/></svg><div><strong>Em até 18x no cartão, conforme as condições do checkout</strong><small>Confira os juros e as opções disponíveis antes de pagar.</small></div></div></div>
 
         <div class="plan-stack">
           <article class="plan reveal" id="plano-publicacao">
-            <header class="plan-header"><div><p class="plan-number">PLANO 01</p><h2>Publicação</h2><p>Para o autor que já terminou sua obra e quer principalmente publicá-la profissionalmente.</p></div><div class="plan-price"><small>investimento</small><strong>R$ 750</strong></div></header>
-            <div class="plan-body"><div class="plan-explanation"><h3><svg class="inline-icon"><use href="#i-book"/></svg> O que acontece</h3><p>A obra passa pela Inteligência Editorial da Fantásticos, com conferência editorial humana. O autor recebe um relatório geral com os principais pontos fortes, fragilidades e oportunidades de melhoria.</p><p>Não é uma análise capítulo a capítulo. É uma visão global para que o autor decida o que deseja ajustar antes da publicação.</p><div class="example"><span>Exemplo prático</span><p>Se existir um problema geral de ritmo, estrutura ou desenvolvimento dos personagens, o relatório poderá apontá-lo e explicar seu impacto — sem mapear individualmente todas as ocorrências.</p></div></div><div class="include-grid"><div><h3>Inclui</h3><ul class="check-list"><li>Avaliação geral pela Inteligência Editorial</li><li>Conferência do resultado pelo editor</li><li>Relatório editorial geral</li><li>Revisão ortográfica e gramatical</li><li>Capa</li><li>Diagramação</li><li>Preparação dos arquivos</li><li>Serviço de publicação</li><li>Avaliação para o Selo Fantásticos</li></ul></div><div><h3>Não inclui</h3><ul class="minus-list"><li>Análise capítulo a capítulo</li><li>Acompanhamento direto com o editor</li><li>Registros custeados pela Fantásticos</li><li>Orientação de carreira</li><li>Atlas do Impossível</li></ul></div></div></div>
-            <footer class="plan-footer"><a class="button button-gold" href="https://mpago.la/1p2Td9i" target="_blank" rel="noopener">Quero publicar — R$ 750</a></footer>
+            <header class="plan-header">
+              <div><p class="plan-number">PLANO 01</p><h2>Publicação</h2><p>Para quem tem o manuscrito pronto e quer chegar à edição impressa e ao e-book.</p></div>
+              <div class="plan-price"><small>investimento</small><strong>R$ 750,00</strong></div>
+            </header>
+            <div class="plan-body">
+              <div class="plan-explanation">
+                <h3><svg class="inline-icon"><use href="#i-book"/></svg> Do manuscrito ao livro</h3>
+                <p>A equipe revisa a ortografia e a gramática, prepara a capa e diagrama o miolo. Depois da conferência dos arquivos, a Fantásticos publica a obra nos formatos físico e digital.</p>
+                <div class="example"><span>Exemplo prático</span><p>O miolo impresso precisa de margens próprias para a encadernação. No e-book, a leitura deve acompanhar o tamanho de letra escolhido pelo leitor. A equipe prepara os arquivos para cada formato.</p></div>
+                <p class="contract-note">Nos planos Publicação e Inteligência Editorial, o custeio de ISBN e ficha catalográfica fica a cargo do autor.</p>
+              </div>
+              <div class="include-grid single"><div>
+                <h3>O que está incluído</h3>
+                <ul class="check-list">
+                  <li>Revisão ortográfica e gramatical</li>
+                  <li>Preparação editorial da capa e diagramação do miolo</li>
+                  <li>Arquivos para impressão e e-book</li>
+                  <li>Registros aplicáveis ao projeto</li>
+                  <li>Publicação física e digital</li>
+                  <li>Avaliação para o Selo Fantásticos</li>
+                </ul>
+              </div></div>
+            </div>
+            <footer class="plan-footer"><a class="button button-gold" href="https://mpago.la/1p2Td9i" target="_blank" rel="noopener">Quero publicar — R$ 750,00</a></footer>
           </article>
 
           <article class="plan plan-featured reveal" id="plano-inteligencia">
             <div class="plan-ribbon">Análise aprofundada</div>
-            <header class="plan-header"><div><p class="plan-number">PLANO 02</p><h2>Inteligência Editorial</h2><p>Para quem não quer apenas saber se existe um problema. Quer descobrir exatamente onde ele está.</p></div><div class="plan-price"><small>investimento</small><strong>R$ 1.500</strong></div></header>
-            <div class="plan-body"><div class="plan-explanation"><h3><svg class="inline-icon"><use href="#i-search"/></svg> O que acontece</h3><p>Aqui entra a análise detalhada, capítulo a capítulo, da Inteligência Editorial Fantásticos — LAION, também submetida a conferência editorial.</p><p>A obra é examinada em estrutura, personagens, continuidade, causalidade, ponto de vista, ritmo, conflitos, storytelling, redundâncias, coerência, evolução narrativa e demais critérios da régua Fantásticos.</p><div class="example"><span>Diferença prática</span><p>Em vez de apenas “Existe uma quebra na progressão do protagonista”, a análise pode localizar: “A mudança ocorre no capítulo 6, quando uma decisão contradiz a motivação construída anteriormente”. Você sabe onde olhar e o que reconsiderar.</p></div></div><div class="include-grid single"><div><h3>Tudo do Plano Publicação, mais:</h3><ul class="check-list"><li>Análise capítulo a capítulo</li><li>Relatório editorial aprofundado</li><li>Diagnóstico localizado dos problemas</li><li>Leitura de continuidade global da obra</li><li>Recomendações específicas de desenvolvimento</li></ul></div></div></div>
-            <footer class="plan-footer"><a class="button button-gold" href="https://mpago.la/2JrviG3" target="_blank" rel="noopener">Quero entender minha obra — R$ 1.500</a></footer>
+            <header class="plan-header">
+              <div><p class="plan-number">PLANO 02</p><h2>Inteligência Editorial</h2><p>Para quem quer entender como cada capítulo afeta a leitura do livro inteiro.</p></div>
+              <div class="plan-price"><small>investimento</small><strong>R$ 1.500,00</strong></div>
+            </header>
+            <div class="plan-body">
+              <div class="plan-explanation">
+                <h3><svg class="inline-icon"><use href="#i-search"/></svg> Onde a leitura perde força?</h3>
+                <p>O LAION apoia a análise crítica capítulo a capítulo, com supervisão editorial humana. O relatório mostra como as escolhas de ritmo, a continuidade e as motivações dos personagens afetam a experiência do leitor.</p>
+                <div class="example"><span>Exemplo prático</span><p>Se a decisão de um personagem parecer brusca, o relatório pode indicar a cena em que faltou uma pista sobre o motivo da mudança. Você decide como trabalhar esse trecho.</p></div>
+              </div>
+              <div class="include-grid single"><div>
+                <h3>Tudo do plano Publicação e mais</h3>
+                <ul class="check-list">
+                  <li>Análise crítica de cada capítulo com LAION</li>
+                  <li>Supervisão editorial humana</li>
+                  <li>Relatório com sugestões de revisão e análise da estrutura da obra</li>
+                </ul>
+              </div></div>
+            </div>
+            <footer class="plan-footer"><a class="button button-gold" href="https://mpago.la/2JrviG3" target="_blank" rel="noopener">Quero a análise editorial — R$ 1.500,00</a></footer>
           </article>
 
           <article class="plan reveal" id="plano-experiencia">
-            <header class="plan-header"><div><p class="plan-number">PLANO 03</p><h2>Experiência Editorial</h2><p>Para o autor que quer algo que uma inteligência editorial, sozinha, não substitui: a conversa com um editor.</p></div><div class="plan-price"><small>investimento</small><strong>R$ 3.000</strong></div></header>
-            <div class="plan-body"><div class="plan-explanation"><h3><svg class="inline-icon"><use href="#i-pen"/></svg> Decisões literárias também envolvem intenção</h3><p>Uma inteligência editorial pode identificar estruturas, inconsistências e problemas narrativos. Mas emoção, sensibilidade e aquilo que o escritor queria fazer o leitor sentir pedem uma experiência editorial humana.</p><div class="example"><span>Exemplo prático</span><p>A conversa deixa de ser apenas “Essa cena não produz o impacto esperado” e passa a investigar o efeito pretendido, por que ele ainda não acontece e quais caminhos podem aproximar o texto dessa intenção.</p></div><p class="contract-note">O acompanhamento não é ilimitado. Número, duração e periodicidade dos encontros serão definidos contratualmente.</p></div><div class="include-grid single"><div><h3>Tudo do Plano Inteligência Editorial, mais:</h3><ul class="check-list"><li>Acompanhamento editorial direto</li><li>Encontros com o editor nos limites do contrato</li><li>Discussão das decisões narrativas</li><li>Acompanhamento humano do desenvolvimento</li><li>Experiência editorial com o editor</li><li>Registros editoriais previstos no projeto</li><li>ISBN</li><li>Ficha catalográfica</li></ul></div></div></div>
-            <footer class="plan-footer"><a class="button button-gold" href="https://mpago.la/1xhe42C" target="_blank" rel="noopener">Quero a experiência editorial — R$ 3.000</a></footer>
+            <header class="plan-header">
+              <div><p class="plan-number">PLANO 03</p><h2>Experiência Editorial</h2><p>Para quem quer discutir as escolhas do texto ao vivo com Saymon.</p></div>
+              <div class="plan-price"><small>investimento</small><strong>R$ 3.000,00</strong></div>
+            </header>
+            <div class="plan-body">
+              <div class="plan-explanation">
+                <h3><svg class="inline-icon"><use href="#i-pen"/></svg> Como a cena soa em voz alta?</h3>
+                <p>Durante a leitura editorial, você se encontra com Saymon uma vez por semana, por uma hora. Vocês leem trechos em voz alta e discutem, na hora, o efeito das escolhas de linguagem e ritmo.</p>
+                <div class="example"><span>Exemplo prático</span><p>Uma pausa pode mudar o sentido de uma resposta. Durante o encontro, você testa duas versões do diálogo e ouve o feedback de Saymon antes de escolher qual manter.</p></div>
+              </div>
+              <div class="include-grid single"><div>
+                <h3>Tudo do plano Inteligência Editorial e mais</h3>
+                <ul class="check-list">
+                  <li>Encontro semanal de uma hora com Saymon</li>
+                  <li>Leitura em voz alta e feedback ao vivo</li>
+                  <li>Custeio de ISBN e ficha catalográfica pela editora</li>
+                </ul>
+              </div></div>
+            </div>
+            <footer class="plan-footer"><a class="button button-gold" href="https://mpago.la/1xhe42C" target="_blank" rel="noopener">Quero trabalhar com Saymon — R$ 3.000,00</a></footer>
+          </article>
+
+          <article class="plan reveal" id="plano-autor-internacional">
+            <header class="plan-header">
+              <div><p class="plan-number">PLANO 04</p><h2>Autor Internacional</h2><p>Para quem quer publicar em português e levar a obra aos leitores de língua inglesa.</p></div>
+              <div class="plan-price"><small>investimento</small><strong>R$ 5.000,00</strong></div>
+            </header>
+            <div class="plan-body">
+              <div class="plan-explanation">
+                <h3><svg class="inline-icon"><use href="#i-compass"/></svg> A voz do livro em outro idioma</h3>
+                <p>A tradução literária para o inglês inclui a localização do texto. Expressões, referências culturais e falas dos personagens recebem atenção para preservar o tom e a intenção de cada cena.</p>
+                <div class="example"><span>Exemplo prático</span><p>Se um personagem usa um ditado brasileiro para ironizar uma situação, a tradução busca uma expressão que provoque o mesmo efeito em inglês.</p></div>
+              </div>
+              <div class="include-grid single"><div>
+                <h3>Tudo do plano Experiência Editorial e mais</h3>
+                <ul class="check-list">
+                  <li>Tradução literária para o inglês com localização do texto</li>
+                  <li>Publicação digital em inglês</li>
+                  <li>Publicação física em inglês em plataforma internacional</li>
+                </ul>
+              </div></div>
+            </div>
+            <footer class="plan-footer"><a class="button button-gold" href="https://wa.me/5547997816530?text=Ol%C3%A1%2C%20Fant%C3%A1sticos!%20Quero%20conversar%20sobre%20o%20plano%20Autor%20Internacional%20de%20R%24%205.000%2C00." target="_blank" rel="noopener">Autor Internacional pelo WhatsApp — R$ 5.000,00</a></footer>
           </article>
 
           <article class="plan plan-career reveal" id="plano-carreira">
             <div class="plan-ribbon">Livro + carreira</div>
-            <header class="plan-header"><div><p class="plan-number">PLANO 04</p><h2>Carreira</h2><p>Para quem não quer somente publicar um livro. Quer construir uma trajetória como autor.</p></div><div class="plan-price"><small>investimento</small><strong>R$ 6.000</strong></div></header>
-            <div class="plan-body"><div class="plan-explanation"><h3><svg class="inline-icon"><use href="#i-community"/></svg> Publicar não cria automaticamente leitores</h3><p>Um bom livro também não garante sozinho uma audiência. Este plano acrescenta orientação para transformar lançamento em comunidade, recorrência e público.</p><div class="example"><span>Exemplo prático</span><p>Não é apenas “Publique três vezes por semana”. A discussão é: “Que comunidade pode existir em torno daquilo que você escreve e por que alguém deveria acompanhar você mesmo quando não está comprando seu livro?”</p></div><p class="active-note"><strong>Este plano exige participação ativa.</strong> A Fantásticos fornece estratégia, acompanhamento e direção. O autor precisa executar.</p></div><div class="include-grid single"><div><h3>Tudo do Plano Experiência Editorial, mais:</h3><ul class="check-list"><li>Posicionamento e construção de autoridade</li><li>Planejamento de conteúdo e presença digital</li><li>Desenvolvimento de comunidade</li><li>Relacionamento com a audiência</li><li>Estratégias de divulgação</li><li>Planejamento periódico de ações</li><li>Análise de resultados e ajustes estratégicos</li><li>Orientação de carreira</li><li><strong>Atlas do Impossível por 12 meses</strong></li></ul></div></div></div>
-            <footer class="plan-footer"><a class="button button-gold" href="https://mpago.la/1o7R8uD" target="_blank" rel="noopener">Quero construir minha carreira — R$ 6.000</a></footer>
+            <header class="plan-header">
+              <div><p class="plan-number">PLANO 05</p><h2>Carreira</h2><p>Para quem também quer a gestão das redes sociais e a divulgação do seu trabalho no Brasil e no exterior.</p></div>
+              <div class="plan-price"><small>investimento</small><strong>R$ 10.000,00</strong></div>
+            </header>
+            <div class="plan-body">
+              <div class="plan-explanation">
+                <h3><svg class="inline-icon"><use href="#i-community"/></svg> O autor e seus leitores</h3>
+                <p>Além da publicação em português e em inglês, a Fantásticos assume a gestão das redes sociais e a divulgação do autor nos dois mercados. O trabalho considera a obra, o público e a voz de quem escreve.</p>
+                <div class="example"><span>Exemplo prático</span><p>Um trecho que apresenta o conflito do livro pode dar origem a conteúdos para leitores brasileiros e estrangeiros. As ações de divulgação não garantem alcance ou vendas.</p></div>
+              </div>
+              <div class="include-grid single"><div>
+                <h3>Tudo do plano Autor Internacional e mais</h3>
+                <ul class="check-list">
+                  <li>Gestão das redes sociais do autor</li>
+                  <li>Divulgação do autor no Brasil e no exterior</li>
+                </ul>
+              </div></div>
+            </div>
+            <footer class="plan-footer"><a class="button button-gold" href="https://wa.me/5547997816530?text=Ol%C3%A1%2C%20Fant%C3%A1sticos!%20Quero%20conversar%20sobre%20o%20plano%20Carreira%20de%20R%24%2010.000%2C00." target="_blank" rel="noopener">Carreira pelo WhatsApp — R$ 10.000,00</a></footer>
           </article>
         </div>
 
         <div class="comparison" id="comparacao">
-          <div class="section-heading reveal"><div><p class="kicker">Compare os planos</p><h2>Veja o que muda em cada caminho</h2></div><p>Todos incluem publicação profissional. As diferenças estão na profundidade da análise, no acompanhamento e na carreira.</p></div>
+          <div class="section-heading reveal"><div><p class="kicker">Compare os planos</p><h2>Veja o que muda em cada caminho</h2></div><p>Os cinco planos incluem publicação física e digital. Cada coluna mostra todos os serviços incluídos naquele preço.</p></div>
           <div class="swipe-hint reveal" aria-hidden="true"><span>Deslize para comparar</span><b>←</b><b>→</b></div>
           <div class="table-shell reveal" tabindex="0" aria-label="Tabela comparativa dos planos. No celular, deslize horizontalmente para ver todas as colunas.">
-            <table><thead><tr><th scope="col">Entrega</th><th scope="col">R$ 750</th><th scope="col">R$ 1.500</th><th scope="col">R$ 3.000</th><th scope="col">R$ 6.000</th></tr></thead><tbody>
-              <tr><th scope="row">Publicação</th><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr><tr><th scope="row">Inteligência Editorial</th><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr><tr><th scope="row">Conferência editorial</th><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr><tr><th scope="row">Relatório geral</th><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr><tr><th scope="row">Análise capítulo a capítulo</th><td class="no">—</td><td>✓</td><td>✓</td><td>✓</td></tr><tr><th scope="row">Revisão ortográfica e gramatical</th><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr><tr><th scope="row">Capa</th><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr><tr><th scope="row">Diagramação</th><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr><tr><th scope="row">Avaliação para o Selo Fantásticos</th><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr><tr><th scope="row">Experiência direta com editor</th><td class="no">—</td><td class="no">—</td><td>✓</td><td>✓</td></tr><tr><th scope="row">ISBN e ficha catalográfica custeados</th><td class="no">—</td><td class="no">—</td><td>✓</td><td>✓</td></tr><tr><th scope="row">Orientação de carreira</th><td class="no">—</td><td class="no">—</td><td class="no">—</td><td>✓</td></tr><tr><th scope="row">Estratégia de conteúdo e audiência</th><td class="no">—</td><td class="no">—</td><td class="no">—</td><td>✓</td></tr><tr><th scope="row">Atlas do Impossível por 12 meses</th><td class="no">—</td><td class="no">—</td><td class="no">—</td><td>✓</td></tr>
+            <table><thead><tr><th scope="col">Entrega</th><th scope="col">Publicação<span>R$ 750,00</span></th><th scope="col">Inteligência Editorial<span>R$ 1.500,00</span></th><th scope="col">Experiência Editorial<span>R$ 3.000,00</span></th><th scope="col">Autor Internacional<span>R$ 5.000,00</span></th><th scope="col">Carreira<span>R$ 10.000,00</span></th></tr></thead><tbody>
+              <tr><th scope="row">Revisão ortográfica e gramatical</th><td aria-label="Incluído">✓</td><td aria-label="Incluído">✓</td><td aria-label="Incluído">✓</td><td aria-label="Incluído">✓</td><td aria-label="Incluído">✓</td></tr>
+              <tr><th scope="row">Capa, diagramação e arquivos finais</th><td aria-label="Incluído">✓</td><td aria-label="Incluído">✓</td><td aria-label="Incluído">✓</td><td aria-label="Incluído">✓</td><td aria-label="Incluído">✓</td></tr>
+              <tr><th scope="row">Registros aplicáveis ao projeto</th><td aria-label="Incluído">✓</td><td aria-label="Incluído">✓</td><td aria-label="Incluído">✓</td><td aria-label="Incluído">✓</td><td aria-label="Incluído">✓</td></tr>
+              <tr><th scope="row">Publicação física e digital em português</th><td aria-label="Incluído">✓</td><td aria-label="Incluído">✓</td><td aria-label="Incluído">✓</td><td aria-label="Incluído">✓</td><td aria-label="Incluído">✓</td></tr>
+              <tr><th scope="row">Avaliação para o Selo Fantásticos</th><td aria-label="Incluído">✓</td><td aria-label="Incluído">✓</td><td aria-label="Incluído">✓</td><td aria-label="Incluído">✓</td><td aria-label="Incluído">✓</td></tr>
+              <tr><th scope="row">Análise capítulo a capítulo com LAION e supervisão editorial humana</th><td class="no" aria-label="Não incluído">—</td><td aria-label="Incluído">✓</td><td aria-label="Incluído">✓</td><td aria-label="Incluído">✓</td><td aria-label="Incluído">✓</td></tr>
+              <tr><th scope="row">Encontro semanal de uma hora com Saymon</th><td class="no" aria-label="Não incluído">—</td><td class="no" aria-label="Não incluído">—</td><td aria-label="Incluído">✓</td><td aria-label="Incluído">✓</td><td aria-label="Incluído">✓</td></tr>
+              <tr><th scope="row">Leitura em voz alta e feedback ao vivo</th><td class="no" aria-label="Não incluído">—</td><td class="no" aria-label="Não incluído">—</td><td aria-label="Incluído">✓</td><td aria-label="Incluído">✓</td><td aria-label="Incluído">✓</td></tr>
+              <tr><th scope="row">ISBN e ficha catalográfica custeados pela editora</th><td class="no" aria-label="Não incluído">—</td><td class="no" aria-label="Não incluído">—</td><td aria-label="Incluído">✓</td><td aria-label="Incluído">✓</td><td aria-label="Incluído">✓</td></tr>
+              <tr><th scope="row">Tradução literária para o inglês com localização</th><td class="no" aria-label="Não incluído">—</td><td class="no" aria-label="Não incluído">—</td><td class="no" aria-label="Não incluído">—</td><td aria-label="Incluído">✓</td><td aria-label="Incluído">✓</td></tr>
+              <tr><th scope="row">Publicação digital em inglês</th><td class="no" aria-label="Não incluído">—</td><td class="no" aria-label="Não incluído">—</td><td class="no" aria-label="Não incluído">—</td><td aria-label="Incluído">✓</td><td aria-label="Incluído">✓</td></tr>
+              <tr><th scope="row">Publicação física em inglês em plataforma internacional</th><td class="no" aria-label="Não incluído">—</td><td class="no" aria-label="Não incluído">—</td><td class="no" aria-label="Não incluído">—</td><td aria-label="Incluído">✓</td><td aria-label="Incluído">✓</td></tr>
+              <tr><th scope="row">Gestão das redes sociais do autor</th><td class="no" aria-label="Não incluído">—</td><td class="no" aria-label="Não incluído">—</td><td class="no" aria-label="Não incluído">—</td><td class="no" aria-label="Não incluído">—</td><td aria-label="Incluído">✓</td></tr>
+              <tr><th scope="row">Divulgação no Brasil e no exterior</th><td class="no" aria-label="Não incluído">—</td><td class="no" aria-label="Não incluído">—</td><td class="no" aria-label="Não incluído">—</td><td class="no" aria-label="Não incluído">—</td><td aria-label="Incluído">✓</td></tr>
             </tbody></table>
           </div>
           <p class="comparison-line reveal">Todos podem publicar <strong>Nem todos recebem a chancela</strong></p>
@@ -201,7 +341,7 @@
       <div class="container faq-grid">
         <div class="faq-intro reveal"><p class="kicker"><svg class="inline-icon"><use href="#i-question"/></svg> Perguntas frequentes</p><h2>Respostas diretas antes de você escolher</h2><p>Preços e diferenças estão todos nesta página. Se ainda restar uma dúvida, fale diretamente com a Fantásticos.</p><a class="button button-outline" href="https://wa.me/5547997816530?text=Ol%C3%A1%2C%20Fant%C3%A1sticos.%20Tenho%20uma%20d%C3%BAvida%20sobre%20os%20planos%20de%20publica%C3%A7%C3%A3o." target="_blank" rel="noopener">Falar com a Fantásticos</a></div>
         <div class="faq-list reveal">
-          <details><summary>Quanto custa publicar um livro de fantasia?</summary><p>Na Fantásticos, os planos vão do <strong>Publicação (R$ 750)</strong> ao <strong>Carreira (R$ 6.000)</strong>. Todos incluem revisão ortográfica e gramatical, capa, diagramação e serviço de publicação. O plano Inteligência Editorial (R$ 1.500) acrescenta análise capítulo a capítulo. O Experiência Editorial (R$ 3.000) inclui encontros com o editor, ISBN e ficha catalográfica. O Carreira acrescenta orientação de carreira e estratégia para alcançar leitores. <a href="#planos">Compare o que cada plano inclui</a>.</p></details>
+          <details><summary>Quanto custa publicar um livro de fantasia?</summary><p>Há cinco planos cumulativos. <a href="#plano-publicacao">Publicação (R$ 750,00)</a>, <a href="#plano-inteligencia">Inteligência Editorial (R$ 1.500,00)</a>, <a href="#plano-experiencia">Experiência Editorial (R$ 3.000,00)</a>, <a href="#plano-autor-internacional">Autor Internacional (R$ 5.000,00)</a> e <a href="#plano-carreira">Carreira (R$ 10.000,00)</a>. <a href="#comparacao">Compare os serviços de cada plano</a>.</p></details>
           <details><summary>A contratação garante que meu livro será publicado?</summary><p>Sim. Você está contratando um serviço de publicação. O que não é garantido é o Selo Fantásticos.</p></details>
           <details><summary>O selo está incluído nos planos mais caros?</summary><p>Não. Nenhum plano compra a chancela. Todos os planos podem resultar no Selo Fantásticos se a obra alcançar a régua editorial de qualidade. Planos maiores oferecem mais ferramentas para desenvolver a obra antes da publicação.</p></details>
           <details><summary>Como funciona a avaliação para o Selo Fantásticos?</summary><p>A obra é avaliada conforme critérios editoriais definidos pela Fantásticos. O selo depende da qualidade alcançada pela obra e não do valor do plano contratado.</p></details>
@@ -212,10 +352,12 @@
           <details><summary>Preciso comprar uma quantidade mínima de livros?</summary><p>Não. Não existe tiragem mínima obrigatória. A produção funciona sob demanda.</p></details>
           <details><summary>Posso comprar meus próprios exemplares?</summary><p>Sim. O autor poderá adquirir exemplares pelo custo de produção aplicável e arcar com o respectivo frete.</p></details>
           <details><summary>Se eu vender meus próprios exemplares, preciso dividir essas vendas?</summary><p>Não. A divisão contratual aplica-se às vendas realizadas pelos canais da editora. Os exemplares adquiridos pelo autor para revenda própria pertencem à operação comercial dele.</p></details>
-          <details><summary>Quem faz a análise do meu livro?</summary><p>A avaliação utiliza a Inteligência Editorial Fantásticos, com participação do LAION e conferência editorial humana. Isso não significa leitura humana integral e individual em todos os planos. A participação direta do editor aumenta conforme o plano.</p></details>
-          <details><summary>O plano de R$ 6.000 inclui o Atlas do Impossível?</summary><p>Sim. O Plano de Carreira inclui participação por 12 meses. Nos demais planos, o Atlas do Impossível poderá ser contratado separadamente.</p></details>
-          <details><summary>Posso parcelar?</summary><p>Sim. Os planos poderão ser parcelados em até 18 vezes pelo Mercado Pago, conforme juros, disponibilidade e condições apresentadas no momento do pagamento.</p></details>
-          <details><summary>Ainda estou em dúvida sobre qual plano escolher</summary><p>Fale com a Fantásticos pelo WhatsApp. O atendimento humano existe para esclarecer dúvidas e ajudar você a comparar os caminhos — sem esconder preços ou transformar a conversa em etapa obrigatória.</p><a class="faq-whatsapp" href="https://wa.me/5547997816530?text=Ol%C3%A1%2C%20Fant%C3%A1sticos.%20Preciso%20de%20ajuda%20para%20escolher%20meu%20plano%20de%20publica%C3%A7%C3%A3o." target="_blank" rel="noopener">Atendimento pelo WhatsApp →</a></details>
+          <details><summary>Quem faz a análise do meu livro?</summary><p>A partir do plano Inteligência Editorial, a análise crítica de cada capítulo usa o LAION com supervisão editorial humana. A partir do Experiência Editorial, você também tem um encontro semanal de uma hora com Saymon para leitura em voz alta e feedback ao vivo.</p></details>
+          <details><summary>Quem paga o ISBN e a ficha catalográfica?</summary><p>Todos os planos incluem os procedimentos de registro aplicáveis ao projeto. Nos planos Publicação e Inteligência Editorial, a editora não cobre os custos de ISBN e ficha catalográfica. No Experiência Editorial, no Autor Internacional e no Carreira, a Fantásticos cobre esses custos.</p></details>
+          <details><summary>Qual plano inclui a tradução do livro?</summary><p>Autor Internacional e Carreira incluem tradução literária para o inglês com localização, publicação digital em inglês e publicação física em plataforma internacional.</p></details>
+          <details><summary>Qual é a diferença entre Autor Internacional e Carreira?</summary><p>O Carreira inclui todos os serviços do Autor Internacional e acrescenta a gestão das redes sociais e a divulgação do autor no Brasil e no exterior. Não há garantia de alcance ou vendas.</p></details>
+          <details><summary>Posso parcelar?</summary><p>O pagamento pode ser feito em até 18x no cartão, conforme as condições do checkout. Confira a disponibilidade, os juros e o valor total antes de confirmar.</p></details>
+          <details><summary>Ainda estou em dúvida sobre qual plano escolher</summary><p>Fale com a Fantásticos pelo WhatsApp. Para contratar Autor Internacional ou Carreira, use o botão de WhatsApp do plano escolhido.</p><a class="faq-whatsapp" href="https://wa.me/5547997816530?text=Ol%C3%A1%2C%20Fant%C3%A1sticos.%20Preciso%20de%20ajuda%20para%20escolher%20meu%20plano%20de%20publica%C3%A7%C3%A3o." target="_blank" rel="noopener">Atendimento pelo WhatsApp →</a></details>
         </div>
       </div>
     </section>
